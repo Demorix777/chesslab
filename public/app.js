@@ -819,7 +819,7 @@ async function loadModes() {
 }
 const BLOCK_SHORT = { 1: 'боссы', 2: 'политика', 3: 'мутации', 4: 'интерфейс', 5: 'угар' };
 /* перевод фрагмента из JS (для строк, которые склеиваются в коде) */
-const L = (s) => (window.I18N ? I18N.t(s) : s);
+const L = (s) => (window.I18N && I18N.lang !== 'ru' ? I18N.t(s) : s);
 function modeEventsTag(m) {
   if (!m.events) return { text: L('без ивентов'), cls: 'good' };
   const sec = Math.round(((S.eventMs || 25000) * (m.events.slow || 1)) / 1000);
