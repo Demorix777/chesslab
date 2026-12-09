@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300" width="500" height="300"><g transform="translate(500,0) rotate(90)">
+  <defs>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a7458"/><stop offset="0.45" stop-color="#4d5742"/><stop offset="1" stop-color="#333a2b"/>
+    </linearGradient>
+    <linearGradient id="tur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b8664"/><stop offset="1" stop-color="#4a5340"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="10" width="54" height="480" rx="10" fill="#1d211a"/>
+  <rect x="238" y="10" width="54" height="480" rx="10" fill="#1d211a"/>
+  <g stroke="#0c0e08" stroke-width="5" stroke-linecap="round"><line x1="12" y1="24" x2="66" y2="24"/>
+    <line x1="234" y1="24" x2="288" y2="24"/>
+    <line x1="12" y1="48" x2="66" y2="48"/>
+    <line x1="234" y1="48" x2="288" y2="48"/>
+    <line x1="12" y1="72" x2="66" y2="72"/>
+    <line x1="234" y1="72" x2="288" y2="72"/>
+    <line x1="12" y1="96" x2="66" y2="96"/>
+    <line x1="234" y1="96" x2="288" y2="96"/>
+    <line x1="12" y1="120" x2="66" y2="120"/>
+    <line x1="234" y1="120" x2="288" y2="120"/>
+    <line x1="12" y1="144" x2="66" y2="144"/>
+    <line x1="234" y1="144" x2="288" y2="144"/>
+    <line x1="12" y1="168" x2="66" y2="168"/>
+    <line x1="234" y1="168" x2="288" y2="168"/>
+    <line x1="12" y1="192" x2="66" y2="192"/>
+    <line x1="234" y1="192" x2="288" y2="192"/>
+    <line x1="12" y1="216" x2="66" y2="216"/>
+    <line x1="234" y1="216" x2="288" y2="216"/>
+    <line x1="12" y1="240" x2="66" y2="240"/>
+    <line x1="234" y1="240" x2="288" y2="240"/>
+    <line x1="12" y1="264" x2="66" y2="264"/>
+    <line x1="234" y1="264" x2="288" y2="264"/>
+    <line x1="12" y1="288" x2="66" y2="288"/>
+    <line x1="234" y1="288" x2="288" y2="288"/>
+    <line x1="12" y1="312" x2="66" y2="312"/>
+    <line x1="234" y1="312" x2="288" y2="312"/>
+    <line x1="12" y1="336" x2="66" y2="336"/>
+    <line x1="234" y1="336" x2="288" y2="336"/>
+    <line x1="12" y1="360" x2="66" y2="360"/>
+    <line x1="234" y1="360" x2="288" y2="360"/>
+    <line x1="12" y1="384" x2="66" y2="384"/>
+    <line x1="234" y1="384" x2="288" y2="384"/>
+    <line x1="12" y1="408" x2="66" y2="408"/>
+    <line x1="234" y1="408" x2="288" y2="408"/>
+    <line x1="12" y1="432" x2="66" y2="432"/>
+    <line x1="234" y1="432" x2="288" y2="432"/>
+    <line x1="12" y1="456" x2="66" y2="456"/>
+    <line x1="234" y1="456" x2="288" y2="456"/></g>
+  <rect x="76" y="36" width="148" height="428" rx="16" fill="url(#hull)" stroke="#20251b" stroke-width="5"/>
+  <rect x="136" y="0" width="28" height="118" fill="#39402f" stroke="#20251b" stroke-width="3"/>
+  <rect x="126" y="0" width="48" height="30" rx="5" fill="#262c20"/>
+  <circle cx="150" cy="196" r="64" fill="url(#tur)" stroke="#20251b" stroke-width="5"/>
+  <circle cx="150" cy="196" r="38" fill="#5b6549" stroke="#2b3124" stroke-width="3"/>
+  <circle cx="150" cy="196" r="15" fill="#39412f"/>
+  <rect x="94" y="322" width="112" height="112" rx="8" fill="#414a38" stroke="#20251b" stroke-width="3"/>
+  <g stroke="#2a3125" stroke-width="3"><line x1="98" y1="344" x2="202" y2="344"/>
+    <line x1="98" y1="358" x2="202" y2="358"/>
+    <line x1="98" y1="372" x2="202" y2="372"/>
+    <line x1="98" y1="386" x2="202" y2="386"/>
+    <line x1="98" y1="400" x2="202" y2="400"/>
+    <line x1="98" y1="414" x2="202" y2="414"/>
+    <line x1="98" y1="428" x2="202" y2="428"/></g>
+  <circle cx="108" cy="120" r="12" fill="#3b4332" stroke="#20251b" stroke-width="2"/>
+  <circle cx="192" cy="120" r="12" fill="#3b4332" stroke="#20251b" stroke-width="2"/>
+  <rect x="96" y="250" width="18" height="46" rx="4" fill="#2f3529"/>
+  <rect x="186" y="250" width="18" height="46" rx="4" fill="#2f3529"/>
+</g></svg>

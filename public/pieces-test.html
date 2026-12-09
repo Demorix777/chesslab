@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>pieces test</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding: 24px; background: #262421; }
+  .row { display: flex; gap: 12px; margin-bottom: 12px; }
+  .box { width: 110px; height: 110px; display: grid; place-items: center; }
+  .box.light { background: #ebecd0; }
+  .box.dark { background: #739552; }
+  .psvg { width: 88%; height: 88%; display: block; }
+  .psvg.pw path, .psvg.pw rect, .psvg.pw circle { fill: #fbfbf6; stroke: #33372c; stroke-width: 2.4; }
+  .psvg.pb path, .psvg.pb rect, .psvg.pb circle { fill: #26281f; stroke: #0d0f0a; stroke-width: 2.4; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="pieces.js"></script>
+<script>
+  const out = document.getElementById('out');
+  const types = ['k','q','r','b','n','p'];
+  for (const color of ['w','b']) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    types.forEach((t, i) => {
+      const box = document.createElement('div');
+      box.className = 'box ' + ((i % 2 === 0) ? 'light' : 'dark');
+      box.innerHTML = pieceSVG(t, color);
+      row.appendChild(box);
+    });
+    out.appendChild(row);
+  }
+  // партия фигур на доске
+  const board = document.createElement('div');
+  board.style.cssText = 'width:440px;height:440px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);margin-top:16px';
+  const back = ['r','n','b','q','k','b','n','r'];
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const c = document.createElement('div');
+    c.style.cssText = 'display:grid;place-items:center;background:' + (((x+y)%2===0)?'#739552':'#ebecd0');
+    const t = y === 0 ? back[x] : y === 1 ? 'p' : y === 6 ? 'p' : y === 7 ? back[x] : null;
+    if (t) {
+      const el = document.createElement('div');
+      el.style.cssText = 'width:100%;height:100%;display:grid;place-items:center';
+      el.innerHTML = pieceSVG(t, y < 4 ? 'b' : 'w');
+      c.appendChild(el);
+    }
+    board.appendChild(c);
+  }
+  out.appendChild(board);
+</script>
+</body>
+</html>

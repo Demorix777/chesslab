@@ -1,0 +1,12 @@
+# Render Blueprint: New → Blueprint → выбрать этот репозиторий
+services:
+  - type: web
+    name: chesslab
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/stats
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://demorix777.github.io

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChessLab — шахматная лаборатория: от классики до полного хаоса</title>
+<meta name="description" content="ChessLab — шахматы в разных режимах: классика, убить короля, лёгкий и полный хаос с 301 ивентом, бот против бота. Свой рейтинг Эло в каждом режиме.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%238fc457'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%231d2a12'%3E%E2%99%9B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=58">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#" id="brandLink">
+    <span class="brand-mark">♞</span>
+    <span class="brand-text">Chess<em>Lab</em></span>
+  </a>
+  <div class="topbar-right">
+    <span class="pill" id="livePill">● <b id="liveCount">1</b> онлайн</span>
+    <span class="pill" id="eventsPill">301 ивент</span>
+    <select class="pill" id="langSel" title="Язык / Language"></select>
+    <button class="btn ghost small sound-btn" id="soundBtn" title="Звук">🔊</button>
+    <div class="userbox hidden" id="userBox">
+      <span class="rating-badge" id="userRating" title="Лучший рейтинг среди режимов">0</span>
+      <button class="user-chip" id="profileBtn" type="button" title="Профиль">
+        <span class="mini-avatar" id="userAvatar">?</span>
+        <span class="username" id="userName">Гость</span>
+      </button>
+      <button class="btn ghost small" id="logoutBtn">Выйти</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================================================ вход -->
+  <section class="screen auth-screen" id="authScreen">
+    <div class="server-banner hidden" id="serverBanner">Сервер игры пока не подключён — вход и партии заработают, когда сервер будет запущен.</div>
+    <div>
+      <h1 class="hero-title">ШАХМАТЫ,<br><span class="accent">КОТОРЫЕ<br>СХОДЯТ С УМА</span></h1>
+      <p class="hero-sub">Обычные шахматы — это скучно. Каждые 25 секунд на доску падает гигантская бутылка,
+        прилетает НЛО с коровами, начинается гражданская война или доска поворачивается на 90°.</p>
+      <ul class="hero-points">
+        <li><b id="evPoints">301 ивент</b>: боссы, политика, мутации, мемы</li>
+        <li>Рейтинг Эло от <b>0</b> и без потолка</li>
+        <li>Минуту без хода — матч отменяется, рейтинг не меняется</li>
+      </ul>
+    </div>
+    <div class="auth-card">
+      <div class="tabs">
+        <button class="tab active" data-auth="login" type="button">Вход</button>
+        <button class="tab" data-auth="register" type="button">Регистрация</button>
+      </div>
+      <form id="authForm" autocomplete="on">
+        <label class="field"><span>Ник</span>
+          <input id="authName" maxlength="16" autocomplete="username" spellcheck="false" required>
+        </label>
+        <label class="field"><span>Пароль</span>
+          <input id="authPass" type="password" maxlength="64" autocomplete="current-password" required>
+        </label>
+        <div class="auth-error" id="authError"></div>
+        <button class="btn primary big" id="authSubmit" type="submit" style="width:100%">Войти и играть</button>
+      </form>
+      <button class="btn ghost" id="authHotseat" type="button" style="width:100%;margin-top:10px">Играть вдвоём на одном ПК — без аккаунта</button>
+      <p class="auth-note">Аккаунт нужен, чтобы копить рейтинг. Данные хранятся на сервере.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ главная -->
+  <section class="screen hidden" id="homeScreen">
+    <div class="home-hero">
+      <h1>Chess<span class="accent">Lab</span></h1>
+      <p class="home-lead">Шахматная лаборатория: играй обычные шахматы или добавляй хаос — от редких мутаций правил до полного безумия с 301 ивентом. В каждом режиме свой рейтинг Эло и свой лидерборд.</p>
+      <div class="home-points">
+        <div><b>11</b><span>режимов</span></div>
+        <div><b id="homeEvents">301</b><span>ивент</span></div>
+        <div><b id="homeUsers">0</b><span>игроков</span></div>
+      </div>
+      <p class="muted small home-hint">Листай вниз — выбирай режим ↓</p>
+    </div>
+    <div class="home-about panel">
+      <div class="rules" style="padding:16px 18px">
+        <p><b>Как это работает.</b> <span>Выбираешь режим — и на его странице лидерборд, поиск живого соперника и вызов бота.</span></p>
+        <p><b>Рейтинг по режимам.</b> <span>Считается отдельно для каждого режима, с нуля. В профиле видны все рейтинги и лучший из них.</span></p>
+        <p><b>Бот без рейтинга.</b> <span>Партия с ботом никогда не меняет рейтинг — тренируйся в любом режиме.</span></p>
+        <p><b>Минута без хода</b> <span>или выход с сайта — матч отменяется.</span></p>
+      </div>
+    </div>
+    <h2 class="home-h2">Режимы</h2>
+    <div class="mode-grid" id="modeGrid"></div>
+  </section>
+
+  <!-- ============================================================ страница режима -->
+  <section class="screen hidden" id="lobbyScreen">
+    <div class="mode-head">
+      <button class="btn ghost small" id="modeBack" type="button">← Все режимы</button>
+      <div class="mode-title"><span class="mode-ico" id="modeIco">♞</span><div><h1 id="modeName">Классика</h1><p class="muted" id="modeDesc"></p></div></div>
+      <div class="mode-badges" id="modeBadges"></div>
+    </div>
+    <div class="lobby-grid">
+
+      <div class="panel" id="playPanel">
+        <div class="panel-head">
+          <h2>Сыграть партию</h2>
+          <span class="muted small">Соперник подбирается по рейтингу</span>
+        </div>
+        <div class="play-body">
+          <div class="my-stats">
+            <div class="stat"><b id="statRating">0</b><span>рейтинг в режиме</span></div>
+            <div class="stat"><b id="statWins">0</b><span>побед</span></div>
+            <div class="stat"><b id="statLosses">0</b><span>поражений</span></div>
+            <div class="stat"><b id="statGames">0</b><span>партий</span></div>
+          </div>
+          <p class="muted small" style="color:#f0c15b;margin:2px 0 10px">🔥 серия: <b id="statStreak">0</b></p>
+
+          <button class="btn primary huge" id="playBtn" style="width:100%">НАЙТИ СОПЕРНИКА</button>
+
+          <div class="searching hidden" id="searching">
+            <div class="spinner"></div>
+            <p>Ищем живого игрока… <b id="searchTime">0:00</b></p>
+            <p class="muted small" id="queueInfo"></p>
+            <button class="btn ghost small" id="cancelBtn" type="button">Отмена</button>
+          </div>
+
+          <div class="diff-block">
+            <div class="diff-label">Сложность бота</div>
+            <div class="diff-row" id="diffRow">
+              <button class="chip" data-diff="easy" type="button">Новичок</button>
+              <button class="chip active" data-diff="normal" type="button">Хаос</button>
+              <button class="chip" data-diff="hard" type="button">Ветеран</button>
+              <button class="chip" data-diff="master" type="button">Мастер</button>
+              <button class="chip" data-diff="magnus" type="button">Магнус</button>
+            </div>
+          </div>
+
+          <button class="btn ghost big" id="botBtn" type="button" style="width:100%">Играть с ботом (без рейтинга)</button>
+          <button class="btn ghost" id="hotseatBtn" type="button" style="width:100%;margin-top:8px">Играть вдвоём на одном ПК (без рейтинга)</button>
+        </div>
+      </div>
+
+      <div class="panel hidden" id="bvbPanel">
+        <div class="panel-head"><h2>Бот против бота</h2><span class="muted small">ты только смотришь</span></div>
+        <div class="play-body">
+          <div class="diff-block"><div class="diff-label">Белые</div>
+            <div class="diff-row" id="bvbWhite">
+              <button class="chip" data-diff="easy" type="button">Новичок</button>
+              <button class="chip" data-diff="normal" type="button">Хаос</button>
+              <button class="chip active" data-diff="hard" type="button">Ветеран</button>
+              <button class="chip" data-diff="master" type="button">Мастер</button>
+              <button class="chip" data-diff="magnus" type="button">Магнус</button>
+            </div></div>
+          <div class="diff-block"><div class="diff-label">Чёрные</div>
+            <div class="diff-row" id="bvbBlack">
+              <button class="chip" data-diff="easy" type="button">Новичок</button>
+              <button class="chip" data-diff="normal" type="button">Хаос</button>
+              <button class="chip active" data-diff="hard" type="button">Ветеран</button>
+              <button class="chip" data-diff="master" type="button">Мастер</button>
+              <button class="chip" data-diff="magnus" type="button">Магнус</button>
+            </div></div>
+          <div class="diff-block"><div class="diff-label">Скорость ходов</div>
+            <div class="diff-row" id="bvbSpeed">
+              <button class="chip" data-speed="slow" type="button">Медленно</button>
+              <button class="chip active" data-speed="normal" type="button">Нормально</button>
+              <button class="chip" data-speed="fast" type="button">Быстро</button>
+            </div></div>
+          <div class="diff-block"><div class="diff-label">Правила партии</div>
+            <div class="diff-row" id="bvbVariant"></div></div>
+          <button class="btn primary huge" id="bvbStart" type="button" style="width:100%">▶ ЗАПУСТИТЬ</button>
+        </div>
+      </div>
+
+      <div class="panel" id="lbPanel">
+        <div class="panel-head">
+          <h2>Лидерборд</h2>
+          <button class="btn ghost small" id="refreshLb" type="button">Обновить</button>
+        </div>
+        <div class="filters" id="lbTabs" style="padding:10px 14px">
+          <button class="chip active" data-lb="rating" type="button">По рейтингу</button>
+          <button class="chip" data-lb="streak" type="button">🔥 По серии</button>
+        </div>
+        <div class="lb-list" id="lbList"></div>
+      </div>
+
+      <div class="panel rules-panel" id="rulesPanel">
+        <div class="panel-head"><h2>Как это работает</h2></div>
+        <div class="rules" style="padding:14px 16px">
+          <p id="rulesMain"><b>Классические шахматы</b> в основе: ходы, мат, пат.</p>
+          <p id="rulesEvents">Каждые <b id="evSecs">25</b> секунд — случайный ивент из <b id="evFrom">301</b>.
+            Боссы ходят сами, правила ломаются, доска меняется.</p>
+          <p>Клетки: <b>светлые</b> — кремовые, <b>тёмные</b> — зелёные.
+            В текстах ивентов «белые/чёрные клетки» означают именно их.</p>
+          <p>Рейтинг — <b>Эло с нуля</b>: +/− за каждую рейтинговую партию, без верхнего предела.</p>
+          <p><b>Минута без хода</b> или выход с сайта — матч отменяется, рейтинг никому не меняется.</p>
+          <p id="rulesCrazy">Побеждает тот, кто выживет в этом безумии.</p>
+        </div>
+      </div>
+
+      <div class="panel events-panel" id="eventsPanel">
+        <div class="panel-head">
+          <h2>Ивенты: <span id="evTitle">301 ивент</span></h2>
+          <div class="filters" id="eventFilters">
+            <button class="chip active" data-block="0" type="button">Все</button>
+            <button class="chip" data-block="rw" type="button">✓ переделанные</button>
+            <button class="chip" data-block="1" type="button">Боссы</button>
+            <button class="chip" data-block="2" type="button">Политика</button>
+            <button class="chip" data-block="3" type="button">Мутации</button>
+            <button class="chip" data-block="4" type="button">Интерфейс</button>
+            <button class="chip" data-block="5" type="button">Угар</button>
+          </div>
+        </div>
+        <div class="events-list" id="eventsList"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ партия -->
+  <section class="screen hidden" id="gameScreen">
+    <div class="game-screen">
+
+      <aside class="side">
+        <div class="player-card opp" id="oppCard">
+          <div class="avatar" id="oppAvatar">?</div>
+          <div class="pinfo">
+            <div class="pname" id="oppName">Соперник</div>
+            <div class="prating"><span id="oppRating">0</span> Elo</div>
+          </div>
+          <div class="badge" id="oppBadge">чёрные</div>
+        </div>
+
+        <div class="panel duel-panel hidden" id="duelPanel">
+          <div class="duel-head">ДУЭЛЬ НА РЕВОЛЬВЕРАХ</div>
+          <div class="duel-stage">
+            <div class="duelist left">
+              <div class="dw" id="duelPieceL"></div>
+              <img class="dgun" src="art/duel-revolver.png" alt="" draggable="false">
+            </div>
+            <div class="duel-mid">VS</div>
+            <div class="duelist right">
+              <div class="dw" id="duelPieceR"></div>
+              <img class="dgun" src="art/duel-revolver.png" alt="" draggable="false">
+            </div>
+          </div>
+          <div class="duel-bar"><i id="duelBar"></i></div>
+          <div class="duel-sub" id="duelSub">Считают шаги…</div>
+        </div>
+
+        <div class="panel rps-panel hidden" id="rpsPanel" style="padding:12px 14px">
+          <div class="rps-title">КАМЕНЬ · НОЖНИЦЫ · БУМАГА</div>
+          <div class="rps-sub" id="rpsSub">5 секунд на выбор — не успеешь, съедят твою фигуру</div>
+          <div class="rps-row">
+            <button class="rps-tile" data-rps="rock" type="button">
+              <img src="art/rps/rock.avif" alt=""><span>Камень</span>
+            </button>
+            <button class="rps-tile" data-rps="scissors" type="button">
+              <img src="art/rps/scissors.avif" alt=""><span>Ножницы</span>
+            </button>
+            <button class="rps-tile" data-rps="paper" type="button">
+              <img src="art/rps/paper.png" alt=""><span>Бумага</span>
+            </button>
+          </div>
+          <div class="rps-bar"><i id="rpsBar"></i></div>
+        </div>
+
+        <div class="panel timer-panel" id="timerPanel">
+          <div class="timer-label" id="timerLabel">Следующий ивент</div>
+          <div class="timer-value" id="eventCountdown">25.0</div>
+          <div class="timer-bar"><i id="eventBar" style="display:block;height:100%;width:100%"></i></div>
+          <div class="turn-indicator" id="turnIndicator">Ход: белые</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head small"><h3>Активные мутации</h3></div>
+          <div class="mods" id="modsList">
+            <p class="muted pad-small">Пока чисто</p>
+          </div>
+        </div>
+
+        <div class="panel mini">
+          <div class="chaos-row"><span>Мины</span><b id="minesCount">0</b></div>
+          <div class="chaos-row"><span>Порталы</span><b id="portalCount">0</b></div>
+          <div class="chaos-row"><span>Ходы</span><b id="plyCount">0</b></div>
+        </div>
+      </aside>
+
+      <div class="board-column">
+        <div class="board-header">
+          <div class="board-title">ChessLab</div>
+          <div class="board-sub" id="boardSub">Шах и мат</div>
+        </div>
+
+        <div class="board-holder" id="boardHolder">
+          <div class="board" id="board"></div>
+          <div class="tracks-layer" id="trackLayer"></div>
+          <div class="overlays" id="overlayLayer"></div>
+          <div class="lava-layer" id="lavaLayer"></div>
+          <div class="pieces" id="piecesLayer"></div>
+          <div class="dents-layer" id="dentLayer"></div>
+          <div class="shadows-layer" id="shadowLayer"></div>
+          <div class="obstacles-layer" id="obstacleLayer"></div>
+          <div class="shells-layer" id="shellLayer"></div>
+          <div class="ufo-layer" id="ufoLayer"></div>
+          <div class="board-fx" id="boardFx"></div>
+        </div>
+
+        <div class="board-actions">
+          <button class="btn ghost small" id="resignBtn" type="button">Сдаться</button>
+          <button class="btn ghost small" id="flipBtn" type="button">Перевернуть</button>
+          <button class="btn ghost small hidden" id="undoBtn" type="button">Отменить</button>
+          <button class="btn danger small hidden" id="nukeBtn" type="button">☢ ЯДЕРКА</button>
+        </div>
+
+        <div class="hint-line" id="idleHint">Минуту без хода — матч отменяется, рейтинг не меняется.
+          Можно взять +30 секунд, 3 раза за партию.</div>
+
+        <div class="panel timer-panel hidden" id="extraBox" style="width:100%;max-width:420px">
+          <div class="timer-label">Матч отменится через <b id="extraSec">10</b> с</div>
+          <button class="btn primary small" id="extraBtn" type="button" style="margin-top:8px;width:100%">+30 секунд подумать</button>
+          <div class="muted small" id="extraLeftTxt" style="margin-top:6px;text-align:center"></div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="player-card me" id="meCard">
+          <div class="avatar" id="myAvatar">Я</div>
+          <div class="pinfo">
+            <div class="pname" id="myName">Вы</div>
+            <div class="prating"><span id="myRating">0</span> Elo</div>
+          </div>
+          <div class="badge" id="myBadge">белые</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head small"><h3>Хроника хаоса</h3></div>
+          <div class="event-log" id="eventLog" style="max-height:340px;overflow:auto;padding:8px 12px"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head small"><h3>Последние ивенты</h3></div>
+          <div class="last-events" id="lastEvents">
+            <p class="muted pad-small">Ещё ничего не случилось</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- баннер ивента -->
+<div class="event-banner" id="eventBanner">
+  <img class="eb-img hidden" id="eventImg" alt="">
+  <span class="eb-n">#0</span>
+  <span class="eb-name">Ивент</span>
+  <span class="eb-desc"></span>
+  <span class="eb-side hidden"></span>
+  <div class="eb-detail"></div>
+</div>
+
+<!-- дуэль королей -->
+<div class="kduel hidden" id="kduelPanel">
+  <div class="kduel-title">ДУЭЛЬ КОРОЛЕЙ</div>
+  <div class="kduel-sub" id="kduelSub">Кто первым нажмёт — тот выстрелил</div>
+  <button class="kduel-btn" id="kduelBtn" type="button">СТРЕЛЯТЬ</button>
+  <div class="kduel-bar"><i id="kduelBar"></i></div>
+</div>
+
+<!-- экстренный ход: спасти короля -->
+<div class="kduel rescue hidden" id="rescuePanel">
+  <div class="rescue-head">
+    <span class="kduel-title">СПАСАЙ КОРОЛЯ!</span>
+    <span class="rescue-time" id="rescueTime">10 с</span>
+  </div>
+  <div class="kduel-sub" id="rescueSub">Уведи короля в подсвеченную клетку — бить нельзя</div>
+  <div class="kduel-bar"><i id="rescueBar"></i></div>
+</div>
+
+<!-- тест ивентов -->
+<div class="evtest hidden" id="evTest">
+  <div class="evtest-head" id="evTestHead">
+    <span>ТЕСТ ИВЕНТОВ</span>
+    <span id="evTestToggle">−</span>
+  </div>
+  <div class="evtest-body" id="evTestBody">
+    <div class="evtest-chips" id="evTestChips">
+      <button class="chip active" data-f="0" type="button">Все</button>
+      <button class="chip rw" data-f="rw" type="button">✓ переделанные</button>
+      <button class="chip" data-f="1" type="button">Боссы</button>
+      <button class="chip" data-f="2" type="button">Политика</button>
+      <button class="chip" data-f="3" type="button">Мутации</button>
+      <button class="chip" data-f="4" type="button">Интерфейс</button>
+      <button class="chip" data-f="5" type="button">Угар</button>
+    </div>
+    <select id="evTestSel"></select>
+    <div class="evtest-row">
+      <button class="btn primary small" id="evTestFire" type="button">Запустить</button>
+      <button class="btn ghost small" id="evTestRand" type="button">Случайный</button>
+    </div>
+    <div class="evtest-hint">работает только в партии с ботом</div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="toast-stack" id="toasts"></div>
+<div class="flash" id="flash"></div>
+
+<div class="bsod hidden" id="bsod">
+  <div>:(</div>
+  <p>ChessLab столкнулся с проблемой и перезагружает доску</p>
+</div>
+
+<script src="pieces.js?v=42"></script>
+<script src="art.js?v=43"></script>
+<script src="i18n.js?v=43"></script>
+  <script src="i18n-chesslab.js?v=1"></script>
+<script src="config.js?v=1"></script>
+  <script src="app.js?v=66"></script>
+</body>
+</html>
